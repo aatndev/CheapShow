@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cheap Show: Discover. Connect. Go.</title>
+<meta name="claude:search" content="Cheap Show is a locality-based social discovery app prototype for students. Browse local events with entry prices and price drops, find affordable places, save them, mark Interested or Going, follow people, set your own online status on a Social page and see who is online. Dark theme with purple and orange accents, similar to event discovery apps.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0B10;--card:#171720;--card2:#1f1f2b;--tx:#fff;--mut:#9a9aab;--pu:#8B5CF6;--or:#FF7A30;--ok:#34d399;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B0B10}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.5 "DM Sans",system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--pu);outline-offset:2px}
+.btn{padding:11px 20px;border-radius:12px;background:var(--pu);font-weight:700}
+.btn.or{background:var(--or);color:#1a0b00}
+.btn.ghost{background:var(--card2)}
+.btn.sm{padding:6px 12px;font-size:13px;border-radius:9px}
+.btn.on{background:var(--ok);color:#04231a}
+.mut{color:var(--mut)}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.5px}.logo b{color:var(--or)}
+/* landing */
+#landing{min-height:100vh}
+.lnav{display:flex;justify-content:space-between;align-items:center;padding:20px 5vw}
+.hero{padding:8vh 5vw 6vh;max-width:1100px}
+.hero h1{font-size:clamp(44px,9vw,104px);line-height:.95;font-weight:800;letter-spacing:-2px;max-width:11ch}
+.hero p{max-width:52ch;color:var(--mut);font-size:18px;margin:22px 0 28px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.strip{padding:0 5vw 8vh}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;padding:0 5vw 8vh}
+.how div{background:var(--card);border-radius:18px;padding:22px}
+footer{padding:30px 5vw;color:var(--mut);border-top:1px solid #23232f;font-size:13px}
+/* app shell */
+#app{display:none;min-height:100vh}
+.side{position:fixed;inset:0 auto 0 0;width:220px;background:var(--card);padding:24px 16px;display:flex;flex-direction:column;gap:6px}
+.nav{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;color:var(--mut);text-align:left;width:100%}
+.nav.act{background:var(--card2);color:var(--tx)}
+.nav .dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+.nav.act .dot{background:var(--or)}
+.main{margin-left:220px;padding:20px 28px 40px;max-width:1200px}
+.top{display:flex;gap:12px;align-items:center;margin-bottom:22px;position:relative}
+.top input,select{background:var(--card);border:1px solid #2a2a38;color:var(--tx);border-radius:12px;padding:11px 14px;font:inherit}
+.top input{flex:1;min-width:0}
+.bell{position:relative;background:var(--card);border-radius:12px;padding:10px 14px}
+.bell i{position:absolute;top:6px;right:8px;width:9px;height:9px;border-radius:50%;background:var(--or)}
+.pop{position:absolute;right:0;top:52px;width:300px;background:var(--card2);border-radius:16px;padding:14px;z-index:20;box-shadow:0 20px 50px #000a}
+.pop p{margin:0 0 10px;padding-bottom:10px;border-bottom:1px solid #2d2d3b;font-size:14px}
+h2{font-size:26px;margin:26px 0 14px;letter-spacing:-.5px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{padding:7px 14px;border-radius:99px;background:var(--card);color:var(--mut);font-size:14px}
+.chip.on{background:var(--pu);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.poster{height:140px;padding:14px;display:flex;align-items:flex-end;font:800 22px/1.05 "Bricolage Grotesque",sans-serif;letter-spacing:-.5px;cursor:pointer}
+.cb{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cb h3{font-size:17px}
+.meta{font-size:13px;color:var(--mut)}
+.acts{display:flex;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.price{color:var(--or);font-weight:700}
+.was{color:var(--mut);text-decoration:line-through;font-weight:400;margin-right:6px}
+.off{background:var(--or);color:#1a0b00;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700;margin-left:6px}
+.empty{padding:40px;text-align:center;color:var(--mut);background:var(--card);border-radius:18px}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;position:relative;flex:none}
+.av s{position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;border:3px solid var(--card);background:#5b5b6b}
+.av s.on{background:var(--ok)}
+.person{background:var(--card);border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center}
+.person>div:nth-child(2){flex:1;min-width:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.stats div{background:var(--card);border-radius:16px;padding:16px}
+.stats b{display:block;font:800 26px "Bricolage Grotesque",sans-serif}
+.panel{background:var(--card);border-radius:18px;padding:20px;margin-top:16px}
+.tog{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #26263a}
+.sw{width:44px;height:26px;border-radius:99px;background:#3a3a4c;position:relative}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw.on{background:var(--pu)}.sw.on::after{transform:translateX(18px)}
+.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;z-index:50;padding:16px}
+.modal.show{display:grid}
+.mbox{background:var(--card);border-radius:22px;max-width:520px;width:100%;overflow:hidden;max-height:90vh;overflow-y:auto}
+.mbox .poster{height:200px;font-size:32px;cursor:default}
+.mbox .cb{padding:20px;gap:10px}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:10px 18px;border-radius:12px;font-weight:700;z-index:80;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+.bottom{display:none}
+@media(max-width:800px){
+.side{display:none}.main{margin-left:0;padding:16px 16px 100px}
+.bottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--card);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));justify-content:space-around;z-index:30}
+.bottom .nav{flex-direction:column;gap:2px;font-size:11px;padding:8px 4px;width:auto;align-items:center}
+.pop{width:min(300px,86vw)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<section id="landing">
+  <div class="lnav"><span class="logo">Cheap<b>Show</b></span><button class="btn ghost" onclick="enter()">Log in</button></div>
+  <div class="hero">
+    <h1>Find what's happening around you.</h1>
+    <p>Discover local events, hidden hangout spots and interesting people around your locality. Everything happening around you, in one place.</p>
+    <div class="row"><button class="btn or" onclick="enter()">Explore what's happening</button><button class="btn" onclick="enter()">Join Cheap Show</button></div>
+  </div>
+  <div class="strip"><h2>Happening this week</h2><div class="grid" id="lEv"></div></div>
+  <div class="how">
+    <div><h3>Find</h3><p class="mut">Fests, gigs, workshops and free meetups in your locality, with the price up front.</p></div>
+    <div><h3>Save</h3><p class="mut">Keep the events and cafes you like. Mark Interested or Going so friends can see.</p></div>
+    <div><h3>Connect</h3><p class="mut">See who's online and who's heading to the same event. You control what's visible.</p></div>
+    <div><h3>Go</h3><p class="mut">Open directions and head out. Mobile app coming soon.</p></div>
+  </div>
+  <footer>Cheap Show. Discover. Connect. Go. · hello@cheapshow.example · Instagram · X · LinkedIn</footer>
+</section>
+
+<section id="app">
+  <aside class="side">
+    <div class="logo" style="margin:0 8px 18px">Cheap<b>Show</b></div>
+    <div id="sideNav"></div>
+    <button class="nav" style="margin-top:auto" onclick="logout()"><span class="dot"></span>Log out</button>
+  </aside>
+  <main class="main">
+    <div class="top">
+      <input id="q" type="search" placeholder="Search events, places, people" aria-label="Search">
+      <select id="loc" aria-label="Locality"><option>Koramangala</option><option>Indiranagar</option><option>HSR Layout</option></select>
+      <button class="bell" id="bell" aria-label="Notifications">🔔<i id="unread"></i></button>
+      <div class="pop" id="pop" hidden></div>
+    </div>
+    <div id="view"></div>
+  </main>
+  <nav class="bottom" id="botNav"></nav>
+</section>
+
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+var G=["linear-gradient(135deg,#8B5CF6,#FF7A30)","linear-gradient(135deg,#FF7A30,#b91c5c)","linear-gradient(135deg,#4c1d95,#8B5CF6)","linear-gradient(135deg,#0f766e,#8B5CF6)","linear-gradient(135deg,#be123c,#FF7A30)","linear-gradient(135deg,#1e3a8a,#8B5CF6)"];
+var EVENTS=[
+{id:1,t:"Open Mic Night",cat:"Music",venue:"Hive Cafe",loc:"Koramangala",when:"Today, 7:30 PM",fee:0,org:"Strings Club",int:84,att:41,d:"Sign up on the spot and play three songs. Chai and snacks from Rs 40."},
+{id:2,t:"Inter-college Hack Day",cat:"Tech",venue:"Nova Campus Hall",loc:"HSR Layout",when:"Sat, 9:00 AM",fee:150,org:"Nova Coders",int:210,att:96,d:"Eight hours, teams of four, prizes for the best student build."},
+{id:3,t:"Rooftop Silent Disco",cat:"Parties",venue:"Skyline Terrace",loc:"Indiranagar",when:"Fri, 9:00 PM",fee:299,org:"After Hours",int:340,att:180,d:"Three channels, one rooftop. Headphones included with entry."},
+{id:4,t:"Pottery for Beginners",cat:"Workshops",venue:"Clay Studio",loc:"Koramangala",when:"Sun, 11:00 AM",fee:250,org:"Clay Studio",int:57,att:22,d:"Make and glaze a bowl. All materials provided."},
+{id:5,t:"Sunday 5-a-side",cat:"Sports",venue:"Turf Arena",loc:"HSR Layout",when:"Sun, 6:00 PM",fee:100,org:"Kick Club",int:63,att:40,d:"Show up with a friend or get placed in a team. Bibs provided."},
+{id:6,t:"Fresher's Fest Night",cat:"College fests",venue:"St. Mark's Grounds",loc:"Koramangala",when:"Today, 5:00 PM",fee:0,org:"Student Council",int:520,att:300,d:"Food stalls, a live band and a cultural walk. Free with college ID."},
+{id:7,t:"Photo Walk: Old Market",cat:"Meetups",venue:"Chickpet Gate",loc:"Indiranagar",when:"Sat, 6:30 AM",fee:0,org:"Frame Friends",int:48,att:19,d:"Bring any camera, a phone is fine. Breakfast after."}];
+var WAS={2:250,3:499,4:400,5:150};
+var PLACES=[
+{id:11,n:"Hive Cafe",cat:"Cafes",loc:"Koramangala",dist:0.4,price:1,rate:4.6,d:"Filter coffee under Rs 60 and fast wifi."},
+{id:12,n:"Biryani Boys",cat:"Restaurants",loc:"HSR Layout",dist:1.8,price:1,rate:4.4,d:"Student thali and biryani combos."},
+{id:13,n:"Cubbon Lawn",cat:"Parks",loc:"Indiranagar",dist:3.1,price:0,rate:4.7,d:"Free, shaded, great for picnics."},
+{id:14,n:"Respawn Arcade",cat:"Gaming zones",loc:"Koramangala",dist:1.1,price:2,rate:4.3,d:"Console hours from Rs 99."},
+{id:15,n:"The Copper Pub",cat:"Pubs",loc:"Indiranagar",dist:2.6,price:3,rate:4.2,d:"Happy hours and trivia on Wednesdays."},
+{id:16,n:"Chai Point 24x7",cat:"College hangouts",loc:"HSR Layout",dist:0.9,price:1,rate:4.5,d:"Open late, popular with the library crowd."}];
+var PEOPLE=[
+{id:21,n:"aarav.k",col:"Nova College",loc:"HSR Layout",ints:["Tech","Music"],on:true},
+{id:22,n:"meera_s",col:"St. Mark's",loc:"Koramangala",ints:["Workshops","Meetups"],on:true},
+{id:23,n:"dev.rao",col:"Nova College",loc:"HSR Layout",ints:["Sports","Tech"],on:false,seen:"2h ago"},
+{id:24,n:"isha.p",col:"",loc:"Indiranagar",ints:["Parties","Music"],on:true},
+{id:25,n:"rohan_b",col:"St. Mark's",loc:"Koramangala",ints:["Sports","Meetups"],on:false,seen:"yesterday"}];
+var ME={mode:"online",atEvent:0,interests:["Music","Tech"],showOnline:true,showSeen:true,shareStats:false};
+var S={view:"home",cat:"All",pcat:"All",maxPrice:3,saved:{},status:{},follow:{},notes:[
+ "meera_s started following you","Hive Cafe open mic starts at 7:30 PM today","Recommended: Hack Day matches your interests"]};
+var NAV=[["home","Home"],["events","Events"],["places","Places"],["people","People"],["social","Social"],["profile","Profile"],["settings","Settings"]];
+var $=function(i){return document.getElementById(i)};
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove("show")},1800)}
+function enter(){$("landing").style.display="none";$("app").style.display="block";go("home")}
+function logout(){$("app").style.display="none";$("landing").style.display="block";toast("Logged out")}
+function go(v){S.view=v;$("q").value="";render();window.scrollTo(0,0)}
+function navHtml(){return NAV.map(function(n){return '<button class="nav'+(S.view===n[0]?' act':'')+'" onclick="go(\''+n[0]+'\')"><span class="dot"></span>'+n[1]+'</button>'}).join("")}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fee(e){var w=WAS[e.id];if(!e.fee)return 'Free';return (w?'<span class="was">Rs '+w+'</span>':'')+'Rs '+e.fee+(w?'<span class="off">'+Math.round((w-e.fee)/w*100)+'% off</span>':'')}
+function evCard(e){var st=S.status[e.id],sv=S.saved[e.id];
+ return '<div class="card"><div class="poster" style="background:'+G[e.id%6]+'" onclick="openEv('+e.id+')">'+esc(e.t)+'</div><div class="cb"><span class="meta">'+esc(e.cat)+' · '+esc(e.when)+'</span><h3>'+esc(e.t)+'</h3><span class="meta">'+esc(e.venue)+', '+esc(e.loc)+'</span><span><span class="price">'+fee(e)+'</span> <span class="meta">· '+(e.int+(st==="int"?1:0))+' interested · '+(e.att+(st==="go"?1:0))+' going</span></span><div class="acts"><button class="btn sm '+(st==="int"?'on':'ghost')+'" onclick="setSt('+e.id+',\'int\')">Interested</button><button class="btn sm '+(st==="go"?'on':'ghost')+'" onclick="setSt('+e.id+',\'go\')">Going</button><button class="btn sm ghost" onclick="save('+e.id+')">'+(sv?'Saved':'Save')+'</button></div></div></div>'}
+function plCard(p){var sv=S.saved[p.id];
+ return '<div class="card"><div class="poster" style="background:'+G[p.id%6]+';height:110px">'+esc(p.n)+'</div><div class="cb"><span class="meta">'+esc(p.cat)+' · '+esc(p.loc)+' · '+p.dist+' km</span><h3>'+esc(p.n)+'</h3><span class="meta">'+esc(p.d)+'</span><span><span class="price">'+(p.price?'Rs'.repeat(1)+' '+'₹'.repeat(p.price):'Free')+'</span> <span class="meta">· ★ '+p.rate+'</span></span><div class="acts"><button class="btn sm ghost" onclick="save('+p.id+')">'+(sv?'Saved':'Save')+'</button><a class="btn sm ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.n+' '+p.loc)+'" style="text-decoration:none">Directions</a></div></div></div>'}
+function avatar(p){return '<div class="av" style="background:'+G[p.id%6]+'">'+p.n[0].toUpperCase()+'<s class="'+(p.on?'on':'')+'"></s></div>'}
+function pCard(p){var f=S.follow[p.id];
+ return '<div class="person">'+avatar(p)+'<div><b>@'+esc(p.n)+'</b><div class="meta">'+(p.on?'Online now':(p.seen?'Last seen '+p.seen:'Offline'))+(p.col?' · '+esc(p.col):'')+'</div><div class="meta">'+p.ints.join(", ")+'</div></div><button class="btn sm '+(f?'ghost':'')+'" onclick="toggleF('+p.id+')">'+(f?'Following':'Follow')+'</button></div>'}
+function match(s,q){return !q||s.toLowerCase().indexOf(q)>-1}
+function chips(list,cur,fn){return '<div class="chips">'+list.map(function(c){return '<button class="chip'+(c===cur?' on':'')+'" onclick="'+fn+'(\''+c+'\')">'+c+'</button>'}).join("")+'</div>'}
+function setSt(id,k){S.status[id]=S.status[id]===k?null:k;toast(S.status[id]?(k==="go"?"You're going":"Marked interested"):"Removed");render();if($("modal").classList.contains("show"))openEv(id)}
+function save(id){S.saved[id]=!S.saved[id];toast(S.saved[id]?"Saved":"Removed from saved");render()}
+function toggleF(id){S.follow[id]=!S.follow[id];toast(S.follow[id]?"Following":"Unfollowed");render()}
+function setCat(c){S.cat=c;render()}function setPcat(c){S.pcat=c;render()}
+function openEv(id){var e=EVENTS.filter(function(x){return x.id===id})[0],st=S.status[id];
+ var going=PEOPLE.filter(function(p,i){return (i+id)%2===0}).map(function(p){return '@'+p.n}).join(", ");
+ $("mbox").innerHTML='<div class="poster" style="background:'+G[id%6]+'">'+esc(e.t)+'</div><div class="cb"><h3 style="font-size:22px">'+esc(e.t)+'</h3><span class="meta">'+esc(e.when)+' · '+esc(e.venue)+', '+esc(e.loc)+'</span><span class="price">'+fee(e)+'</span><p style="margin:4px 0">'+esc(e.d)+'</p><span class="meta">Organised by '+esc(e.org)+'</span><span class="meta">Friends going: '+going+'</span><div class="acts"><button class="btn sm '+(st==="int"?'on':'ghost')+'" onclick="setSt('+id+',\'int\')">Interested</button><button class="btn sm '+(st==="go"?'on':'ghost')+'" onclick="setSt('+id+',\'go\')">Going</button><button class="btn sm ghost" onclick="save('+id+')">'+(S.saved[id]?'Saved':'Save')+'</button><button class="btn sm ghost" onclick="share('+id+')">Share</button><a class="btn sm ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.venue+' '+e.loc)+'" style="text-decoration:none">Directions</a><button class="btn sm ghost" onclick="closeM()">Close</button></div></div>';
+ $("modal").classList.add("show")}
+function closeM(){$("modal").classList.remove("show")}
+function share(id){var u=location.href;try{navigator.clipboard.writeText(u).then(function(){toast("Link copied")},function(){toast("Copy failed")})}catch(x){toast("Copy not available here")}}
+function tog(k){ME[k]=!ME[k];render()}
+function chart(){var d=[3.4,2.1,4,1.5,5.2,2.8,1.9],l=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],m=6,h=120,o='<svg viewBox="0 0 320 150" width="100%" role="img" aria-label="Hours connected per day this week">';
+ d.forEach(function(v,i){var bh=v/m*h;o+='<rect x="'+(i*44+10)+'" y="'+(h-bh+8)+'" width="28" height="'+bh+'" rx="7" fill="'+(i===4?'#FF7A30':'#8B5CF6')+'"/><text x="'+(i*44+24)+'" y="146" text-anchor="middle" fill="#9a9aab" font-size="11">'+l[i]+'</text>'});return o+'</svg>'}
+function render(){
+ $("sideNav").innerHTML=navHtml();$("botNav").innerHTML=navHtml();
+ var q=$("q").value.trim().toLowerCase(),loc=$("loc").value,v=S.view,h="";
+ var ev=EVENTS.filter(function(e){return (S.cat==="All"||e.cat===S.cat||(S.cat==="Free"&&!e.fee))&&match(e.t+e.venue+e.cat,q)});
+ var pl=PLACES.filter(function(p){return (S.pcat==="All"||p.cat===S.pcat)&&p.price<=S.maxPrice&&match(p.n+p.cat,q)});
+ var pe=PEOPLE.filter(function(p){return match(p.n+p.loc+p.ints.join(" "),q)});
+ if(v==="home"){
+  var near=EVENTS.filter(function(e){return e.loc===loc});
+  var rec=EVENTS.filter(function(e){return ME.interests.indexOf(e.cat)>-1});
+  h='<h1 style="font-size:34px">Hey, welcome back!</h1><p class="mut">Here\'s what\'s on around '+esc(loc)+'.</p>';
+  if(q){h+='<h2>Results</h2>'+gridOf(ev.map(evCard).concat(pl.map(plCard)))+(pe.length?'<h2>People</h2><div class="grid">'+pe.map(pCard).join("")+'</div>':'')}
+  else{
+   h+='<h2>Happening today</h2>'+gridOf(EVENTS.filter(function(e){return e.when.indexOf("Today")===0}).map(evCard),"Nothing today. Check this week below.");h+='<h2>Price drops</h2>'+gridOf(EVENTS.filter(function(e){return WAS[e.id]}).map(evCard));h+='<h2>People online</h2><div class="row">'+PEOPLE.filter(function(p){return p.on}).map(avatar).join("")+'</div>';
+   h+='<h2>What\'s happening near you</h2>'+gridOf(near.map(evCard),"Nothing listed in "+esc(loc)+" yet. Try another locality.");
+   h+='<h2>Recommended for you</h2>'+gridOf(rec.map(evCard),"Add interests in Profile to get recommendations.");
+   h+='<h2>Popular student hangouts</h2>'+gridOf(PLACES.filter(function(p){return p.price<=1}).map(plCard))}
+ }else if(v==="events"){h='<h1>Events</h1>'+chips(["All","College fests","Music","Parties","Workshops","Sports","Meetups","Tech","Free"],S.cat,"setCat")+gridOf(ev.map(evCard),"No events match. Clear the search or pick another category.")}
+ else if(v==="places"){h='<h1>Places</h1>'+chips(["All","Cafes","Restaurants","Pubs","Parks","Gaming zones","College hangouts"],S.pcat,"setPcat")+'<div class="row" style="margin-bottom:16px"><label class="mut">Budget <select onchange="S.maxPrice=+this.value;render()"><option value="3"'+(S.maxPrice===3?' selected':'')+'>Any</option><option value="1"'+(S.maxPrice===1?' selected':'')+'>Budget only</option><option value="2"'+(S.maxPrice===2?' selected':'')+'>Up to mid</option></select></label></div>'+gridOf(pl.map(plCard),"No places match these filters.")}
+ else if(v==="people"){h='<h1>People around you</h1><p class="mut">Online status only shows for people who chose to share it.</p><div class="grid" style="margin-top:14px">'+(pe.length?pe.map(pCard).join(""):'')+'</div>'+(pe.length?'':'<div class="empty">No one matches that search.</div>')}
+ else if(v==="social"){var mine=PEOPLE.filter(function(p){return S.follow[p.id]}),fb=PEOPLE.filter(function(p){return [22,24,25].indexOf(p.id)>-1}),md=ME.mode;
+  h='<h1>Social</h1><div class="panel"><b>Your status</b><div class="chips" style="margin:10px 0">'+[["online","Online"],["away","Away"],["invisible","Invisible"]].map(function(m){return '<button class="chip'+(md===m[0]?' on':'')+'" onclick="setMode(\''+m[0]+'\')">'+m[1]+'</button>'}).join("")+'</div><label class="mut">At an event <select onchange="ME.atEvent=+this.value;toast(ME.atEvent?\'Event badge shown\':\'Event badge hidden\');render()"><option value="0">Not sharing</option>'+EVENTS.map(function(e){return '<option value="'+e.id+'"'+(ME.atEvent===e.id?' selected':'')+'>'+esc(e.t)+'</option>'}).join("")+'</select></label><p class="meta" style="margin:10px 0 0">'+(md==="invisible"?'Others see you as offline.':'Others see you as '+md+(ME.showSeen?', with last seen.':'.'))+(ME.atEvent?' Badge: at '+esc(EVENTS.filter(function(e){return e.id===ME.atEvent})[0].t)+'.':'')+'</p></div>'+
+  '<h2>Followers</h2><div class="grid">'+fb.map(pCard).join("")+'</div><h2>Following</h2>'+gridOf(mine.map(pCard),"You are not following anyone yet. Find people on the People page.")+
+  '<h2>Friend activity</h2><div class="panel">'+PEOPLE.map(function(p,i){var e=EVENTS[(i*2+1)%EVENTS.length];return '<div class="tog"><span>@'+esc(p.n)+(i%2?' is interested in ':' is going to ')+esc(e.t)+'</span><button class="btn sm ghost" onclick="openEv('+e.id+')">View</button></div>'}).join("")+'</div><h2>Invite friends</h2><button class="btn" onclick="share()">Copy invite link</button>'}
+ else if(v==="profile"){var sv=Object.keys(S.saved).filter(function(k){return S.saved[k]}).length,gn=Object.keys(S.status).filter(function(k){return S.status[k]==="go"}).length,it=Object.keys(S.status).filter(function(k){return S.status[k]==="int"}).length,fl=Object.keys(S.follow).filter(function(k){return S.follow[k]}).length;
+  h='<div class="person" style="margin-bottom:6px"><div class="av" style="background:'+G[0]+';width:64px;height:64px;font-size:24px">Y<s class="'+(ME.showOnline?'on':'')+'"></s></div><div><h1 style="font-size:26px">You</h1><div class="meta">@you · '+esc(loc)+' · '+(ME.showOnline?'Online':'Status hidden')+'</div></div></div>'+
+  '<div class="stats" style="margin-top:14px"><div><b>'+fl+'</b>Following</div><div><b>'+gn+'</b>Going</div><div><b>'+it+'</b>Interested</div><div><b>'+sv+'</b>Saved</div></div>'+
+  '<h2>Interests</h2>'+chips(["Music","Tech","Sports","Workshops","Parties","Meetups"],"","toggleI").replace(/class="chip"/g,'class="chip"').replace(/<button class="chip" onclick="toggleI\('([^']+)'\)">/g,function(m,c){return '<button class="chip'+(ME.interests.indexOf(c)>-1?' on':'')+'" onclick="toggleI(\''+c+'\')">'})+
+  '<h2>Activity overview</h2><div class="stats"><div><b>3h 25m</b>Connected today</div><div><b>18h 40m</b>This week</div><div><b>5</b>Active days</div></div><div class="panel"><b>Hours connected this week</b>'+chart()+'<p class="meta" style="margin:6px 0 0">Connected means the app was open, not that you were actively using it. Only you can see this.</p></div>'}
+ else{h='<h1>Settings</h1><div class="panel"><div class="tog"><span>Show when I\'m online</span><button class="sw'+(ME.showOnline?' on':'')+'" role="switch" aria-checked="'+ME.showOnline+'" aria-label="Show online status" onclick="tog(\'showOnline\')"></button></div><div class="tog"><span>Show last seen</span><button class="sw'+(ME.showSeen?' on':'')+'" role="switch" aria-checked="'+ME.showSeen+'" aria-label="Show last seen" onclick="tog(\'showSeen\')"></button></div><div class="tog" style="border:0"><span>Show aggregated stats on my public profile</span><button class="sw'+(ME.shareStats?' on':'')+'" role="switch" aria-checked="'+ME.shareStats+'" aria-label="Share stats" onclick="tog(\'shareStats\')"></button></div></div><p class="meta">Location is never requested. Pick your locality at the top.</p>'}
+ $("view").innerHTML=h;$("unread").style.display=S.notes.length?"block":"none"}
+function gridOf(a,empty){return a.length?'<div class="grid">'+a.join("")+'</div>':'<div class="empty">'+(empty||"Nothing here yet.")+'</div>'}
+function setMode(m){ME.mode=m;ME.showOnline=m!=="invisible";toast("Status: "+m);render()}
+function toggleI(c){var i=ME.interests.indexOf(c);i>-1?ME.interests.splice(i,1):ME.interests.push(c);render()}
+$("q").addEventListener("input",function(){if(S.view==="profile"||S.view==="settings"||S.view==="social")S.view="home";render()});
+$("loc").addEventListener("change",render);
+$("lEv").innerHTML=EVENTS.slice(0,4).map(function(e){return '<div class="card"><div class="poster" style="background:'+G[e.id%6]+'" onclick="enter()">'+esc(e.t)+'</div><div class="cb"><span class="meta">'+esc(e.when)+' · '+esc(e.venue)+'</span><span class="price">'+fee(e)+'</span><div class="acts"><button class="btn sm" onclick="enter()">See details</button></div></div></div>'}).join("");
+$("bell").addEventListener("click",function(){var p=$("pop");if(p.hidden){p.innerHTML=(S.notes.length?S.notes.map(function(n){return '<p>'+esc(n)+'</p>'}).join("")+'<button class="btn sm" onclick="S.notes=[];$(\'pop\').hidden=true;render();toast(\'All read\')">Mark all as read</button>':'<span class="mut">You\'re all caught up.</span>');p.hidden=false}else p.hidden=true});
+$("modal").addEventListener("click",function(e){if(e.target===this)closeM()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeM()});
+</script>
+</body>
+</html>
