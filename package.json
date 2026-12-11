@@ -1,0 +1,20 @@
+{
+  "name": "cheap-show",
+  "version": "1.0.0",
+  "description": "Cheap Show: locality-based event and hangout discovery for students",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "dev": "node --watch --disable-warning=ExperimentalWarning server.js",
+    "test": "bash smoke.sh"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^4.22.3",
+    "jsonwebtoken": "^9.0.3"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  }
+}
