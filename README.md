@@ -17,7 +17,7 @@ npm start          # http://localhost:3000
 The database file (`cheapshow.db`) is created and seeded automatically on first start.
 For anything public, set a secret: `JWT_SECRET=some-long-random-string npm start`.
 
-**Demo login:** `aarav.k` / `demo1234` (has followers, following and friend activity already). All demo users use the same password.
+**Demo login:** `tinydino` / `TinyDino@123` (has followers, following and friend activity already). The other demo people (`meera_s`, `dev.rao`, `isha.p`, `rohan_b`) use `demo1234`.
 Open the app in two browsers (or a private window) with two accounts to show live presence, follow and notifications.
 
 `npm test` runs an API smoke test against a temporary database.

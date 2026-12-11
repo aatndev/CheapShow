@@ -147,6 +147,7 @@ function seed() {
   if (db.prepare('SELECT COUNT(*) AS c FROM events').get().c > 0) return;
   const now = Date.now();
   const hash = bcrypt.hashSync('demo1234', 10);
+  const dinoHash = bcrypt.hashSync('TinyDino@123', 10); // main demo account
 
   db.transaction(() => {
     const insEv = db.prepare(`INSERT INTO events (title,category,venue,locality,starts_at,fee,was_fee,organiser,description,base_interested,base_going,seed_key)
@@ -168,34 +169,38 @@ function seed() {
     const insI = db.prepare('INSERT INTO user_interests (user_id,category) VALUES (?,?)');
     const id = {};
     [
-      ['aarav.k', 'Nova College', 'HSR Layout', now, 'online', ['Tech', 'Music']],
+      ['tinydino', 'Nova College', 'HSR Layout', now, 'online', ['Tech', 'Music']],
       ['meera_s', "St. Mark's", 'Koramangala', now, 'online', ['Workshops', 'Meetups']],
       ['dev.rao', 'Nova College', 'HSR Layout', now - 2 * 3600e3, 'offline', ['Sports', 'Tech']],
       ['isha.p', '', 'Indiranagar', now, 'online', ['Parties', 'Music']],
       ['rohan_b', "St. Mark's", 'Koramangala', now - 26 * 3600e3, 'offline', ['Sports', 'Meetups']],
     ].forEach(([n, col, loc, seen, pres, ints]) => {
-      id[n] = insU.run(n, hash, col, loc, seen, pres, now).lastInsertRowid;
+      id[n] = insU.run(n, n === 'tinydino' ? dinoHash : hash, col, loc, seen, pres, now).lastInsertRowid;
       ints.forEach((c) => insI.run(id[n], c));
     });
 
     const fol = db.prepare('INSERT INTO follows (follower_id,followee_id,created_at) VALUES (?,?,?)');
-    [['aarav.k', 'meera_s'], ['aarav.k', 'isha.p'], ['aarav.k', 'dev.rao'], ['meera_s', 'aarav.k'],
-     ['isha.p', 'aarav.k'], ['rohan_b', 'aarav.k'], ['rohan_b', 'meera_s'], ['dev.rao', 'aarav.k']]
+    [['tinydino', 'meera_s'], ['tinydino', 'isha.p'], ['tinydino', 'dev.rao'], ['meera_s', 'tinydino'],
+     ['isha.p', 'tinydino'], ['rohan_b', 'tinydino'], ['rohan_b', 'meera_s'], ['dev.rao', 'tinydino']]
       .forEach(([a, b]) => fol.run(id[a], id[b], now));
 
     const st = db.prepare('INSERT INTO event_status (user_id,event_id,status,updated_at) VALUES (?,?,?,?)');
     [['meera_s', 4, 'go'], ['meera_s', 2, 'int'], ['isha.p', 3, 'go'], ['dev.rao', 2, 'go'],
-     ['dev.rao', 5, 'go'], ['rohan_b', 5, 'int'], ['aarav.k', 1, 'int']]
+     ['dev.rao', 5, 'go'], ['rohan_b', 5, 'int'], ['tinydino', 1, 'int']]
       .forEach(([u, e, s], i) => st.run(id[u], e, s, now - i * 600e3));
 
     const nt = db.prepare('INSERT INTO notifications (user_id,text,created_at) VALUES (?,?,?)');
-    nt.run(id['aarav.k'], 'meera_s started following you', now - 3000);
-    nt.run(id['aarav.k'], 'Hive Cafe open mic starts at 7:30 PM today', now - 2000);
-    nt.run(id['aarav.k'], 'Recommended: Hack Day matches your interests', now - 1000);
+    nt.run(id['tinydino'], 'meera_s started following you', now - 3000);
+    nt.run(id['tinydino'], 'Hive Cafe open mic starts at 7:30 PM today', now - 2000);
+    nt.run(id['tinydino'], 'Recommended: Hack Day matches your interests', now - 1000);
   })();
 }
 
 seed();
+// databases created earlier still have the old demo account: rename it and reset its password
+if (!db.prepare("SELECT 1 FROM users WHERE username = 'tinydino'").get() && db.prepare("SELECT 1 FROM users WHERE username = 'aarav.k'").get()) {
+  db.prepare("UPDATE users SET username = 'tinydino', password_hash = ? WHERE username = 'aarav.k'").run(bcrypt.hashSync('TinyDino@123', 10));
+}
 refreshSeedEvents();
 
 module.exports = { db, LOCALITIES, EVENT_CATS, refreshSeedEvents, nextOccurrence };

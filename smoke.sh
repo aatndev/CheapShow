@@ -23,7 +23,7 @@ echo "--- patch me"; curl -s -XPATCH $B/me -H "$H" -H "$J" -d '{"mode":"away","a
 echo "--- heartbeat x2 then activity"; curl -s -XPOST $B/heartbeat -H "$H"; sleep 2; curl -s -XPOST $B/heartbeat -H "$H"; curl -s $B/activity -H "$H"; echo
 echo "--- create event"; curl -s -XPOST $B/events -H "$H" -H "$J" -d '{"title":"Test Jam","category":"Music","venue":"Hive Cafe","locality":"HSR Layout","startsAt":"2026-12-13T18:00","fee":50,"description":"hi"}' | head -c 300; echo
 echo "--- bootstrap"; curl -s $B/bootstrap -H "$H" | python3 -c 'import sys,json;d=json.load(sys.stdin);print({k:(len(v) if isinstance(v,list) else "obj") for k,v in d.items()});print(d["me"]);print([(p["n"],p["presence"],p["seen"],p["following"]) for p in d["people"]]);print(d["feed"][:2])'
-AT=$(curl -s -XPOST $B/auth/login -H "$J" -d '{"username":"aarav.k","password":"demo1234"}' | jget '["token"]')
+AT=$(curl -s -XPOST $B/auth/login -H "$J" -d '{"username":"tinydino","password":"TinyDino@123"}' | jget '["token"]')
 echo "--- aarav social"; curl -s $B/social -H "Authorization: Bearer $AT" | head -c 300; echo
 echo "--- aarav notifications"; curl -s $B/notifications -H "Authorization: Bearer $AT"; echo
 echo "--- tester as seen by aarav (expect away + at event + stats)"; curl -s $B/people -H "Authorization: Bearer $AT" | python3 -c 'import sys,json;print([(p["n"],p["presence"],p["atTitle"],p["stats"]) for p in json.load(sys.stdin) if p["n"]=="tester"])'
